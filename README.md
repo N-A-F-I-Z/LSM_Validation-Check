@@ -7,16 +7,16 @@ the number people report?
 
 I tried to answer it in two ways:
 
-1. **Fake worlds where I know the answer.** I simulate landscapes where the
+1. **Synthetic Landscape with planted truth.** I simulate landscapes where the
    true landslide probability is known at every pixel, so I can check each
    validation method against the real accuracy of the map.
 2. **A real case.** The Chittagong Hill Tracts landslide inventory
    (Rabby & Li 2020), a random forest, and seven predictors: elevation, slope,
    northness, eastness, curvature, distance to road, distance to waterway.
 
-Heads up before you read further: none of this is new. People like Brenning,
-Steger, Ploton, Wadoux and Meyer have already shown most of it. This is me
-checking those points for myself on Bangladesh data.
+This procedures were inspired by the preceding works by Brenning,
+Steger, Ploton, Wadoux and Meyer who have demonstrated similar approaches.
+This is my approach to those points on Bangladesh data.
 
 ---
 
@@ -35,58 +35,58 @@ Morris et al. (2019).
 
 **The map.** 200 × 200 pixels of 100 m each, so a 20 × 20 km area.
 
-**The predictors.** Four smooth random surfaces $X_1,\dots,X_4$, standing in for
+**The predictors.** Four smooth random surfaces $`X_1,\dots,X_4`$, standing in for
 things like slope or elevation. Each one is a Gaussian random field: white
-noise $\varepsilon$ blurred with a Gaussian kernel of width $\ell$, then
+noise $`\varepsilon`$ blurred with a Gaussian kernel of width $`\ell`$, then
 standardised to mean 0 and SD 1,
 
-$$
+```math
 X = \operatorname{standardise}\big(\varepsilon * G_\ell\big),
 \qquad \widehat{G_\ell}(\mathbf{k}) = \exp\!\big(-2\pi^2 \lVert\mathbf{k}\rVert^2 \ell^2\big),
-$$
+```
 
 where the blur is done in the Fourier domain (multiply the noise spectrum by
-$\widehat{G_\ell}$, transform back). This is a common, cheap way to simulate
+$`\widehat{G_\ell}`$, transform back). This is a common, cheap way to simulate
 spatially autocorrelated fields (see e.g. Lantuéjoul 2002). I used
-$\ell = 12$ pixels (about 1.2 km).
+$`\ell = 12`$ pixels (about 1.2 km).
 
-**A hidden driver.** One more, smoother field $H$ ($\ell = 24$ pixels, about
+**A hidden driver.** One more, smoother field $`H`$ ($`\ell = 24`$ pixels, about
 2.4 km) that affects landslides but that the model never gets to see. Think
 of it like missing geology or rainfall. It puts a ceiling on how good any
 model can be, which is realistic.
 
 **The true probability.** For every pixel,
 
-$$
+```math
 \operatorname{logit} p = 1.2\,X_1 \;-\; 0.8\,X_2 \;+\; 0.6\,X_1 X_3 \;+\; 1.0\,H .
-$$
+```
 
-$X_3$ only matters through the interaction with $X_1$, and $X_4$ doesn't
+$`X_3`$ only matters through the interaction with $`X_1`$, and $`X_4`$ doesn't
 matter at all. It's just noise the model has to learn to ignore.
 
 In statistical terms this is a spatial logistic model: the probability is
 logit-linear in Gaussian random fields (so approximately logit-normal, since
-the $X_1 X_3$ term makes it not exactly so), $H$ acts like an unobserved
+the $`X_1 X_3`$ term makes it not exactly so), $`H`$ acts like an unobserved
 spatially correlated random effect, and the labels are Bernoulli draws.
 
 ![one simulated world](outputs/figures/fig0a_example_world.png)
 
 **The sample.** Real inventories are clustered (near roads, settlements, places
-people can see), so I sample in clusters too. Pick $m$ cluster centres
+people can see), so I sample in clusters too. Pick $`m`$ cluster centres
 uniformly on the map, then scatter points around each one:
 
-$$
+```math
 \mathbf{c}_j \sim \mathcal{U}(\text{map}), \qquad
 \mathbf{s} = \mathbf{c}_j + \boldsymbol{\eta}, \quad
 \boldsymbol{\eta} \sim \mathcal{N}(\mathbf{0}, \sigma^2 \mathbf{I}).
-$$
+```
 
 Points are snapped to pixels and duplicates are dropped. Each sampled pixel
 then gets a label by a coin flip with its own probability,
-$y \sim \operatorname{Bernoulli}(p)$. I ran three versions with roughly the
+$`y \sim \operatorname{Bernoulli}(p)`$. I ran three versions with roughly the
 same number of points but different clustering:
 
-| Design | Clusters × points | Spread $\sigma$ | Think of it as |
+| Design | Clusters × points | Spread $`\sigma`$ | Think of it as |
 |---|---|---|---|
 | main run | 12 × 60 | 1.5 km | a moderately clustered inventory |
 | tight | 6 × 120 | 0.7 km | an inventory hugging a few roads |
@@ -110,21 +110,21 @@ to training points, with blocks whole squares are held out.
 ![random vs block folds](outputs/figures/fig0c_cv_folds.png)
 
 **The truth.** The model trained on all the points predicts 20,000 random
-pixels across the whole map. Since I know each pixel's true probability $p_i$,
+pixels across the whole map. Since I know each pixel's true probability $`p_i`$,
 I can compute the *expected* AUC directly, without flipping any more coins:
 
-$$
+```math
 \mathrm{AUC}^{*} =
 \frac{\sum_i \sum_j p_i\,(1-p_j)\,\Big[\mathbb{1}(\hat s_i > \hat s_j) + \tfrac12\,\mathbb{1}(\hat s_i = \hat s_j)\Big]}
 {\sum_i p_i \,\sum_j (1-p_j)}
-$$
+```
 
-where $\hat s$ is the model's predicted score. It's the usual AUC (the chance
+where $`\hat s`$ is the model's predicted score. It's the usual AUC (the chance
 a landslide pixel gets a higher score than a non-landslide one; Hanley &
-McNeil 1982), just with every pixel counted as "landslide" with weight $p_i$
-and "not landslide" with weight $1-p_i$.
+McNeil 1982), just with every pixel counted as "landslide" with weight $`p_i`$
+and "not landslide" with weight $`1-p_i`$.
 
-**The error.** For each method, $e = \mathrm{AUC}_{\text{CV}} - \mathrm{AUC}^{*}$.
+**The error.** For each method, $`e = \mathrm{AUC}_{\text{CV}} - \mathrm{AUC}^{*}`$.
 Positive means too optimistic, negative means too pessimistic. I repeat
 everything for 30 worlds (seeds 0–29) per design and look at the spread.
 
@@ -213,8 +213,8 @@ More detail on the simulation settings: [notes/synthetic_worlds.md](notes/synthe
 
 ## How this was built
 
-The questions, design choices and interpretation are mine. I used Claude
-(Anthropic) to help write and debug the code.
+The questions, design choices and interpretation are mine. I used Claude and Gemini 
+to help write and debug the code.
 
 ## References
 
