@@ -41,7 +41,7 @@ noise $`\varepsilon`$ blurred with a Gaussian kernel of width $`\ell`$, then
 standardised to mean 0 and SD 1,
 
 ```math
-X = \operatorname{standardise}\big(\varepsilon * G_\ell\big),
+X = \mathrm{standardise}\big(\varepsilon * G_\ell\big),
 \qquad \widehat{G_\ell}(\mathbf{k}) = \exp\!\big(-2\pi^2 \lVert\mathbf{k}\rVert^2 \ell^2\big),
 ```
 
@@ -58,7 +58,7 @@ model can be, which is realistic.
 **The true probability.** For every pixel,
 
 ```math
-\operatorname{logit} p = 1.2\,X_1 \;-\; 0.8\,X_2 \;+\; 0.6\,X_1 X_3 \;+\; 1.0\,H .
+\mathrm{logit}\, p = 1.2\,X_1 \;-\; 0.8\,X_2 \;+\; 0.6\,X_1 X_3 \;+\; 1.0\,H .
 ```
 
 $`X_3`$ only matters through the interaction with $`X_1`$, and $`X_4`$ doesn't
@@ -83,7 +83,7 @@ uniformly on the map, then scatter points around each one:
 
 Points are snapped to pixels and duplicates are dropped. Each sampled pixel
 then gets a label by a coin flip with its own probability,
-$`y \sim \operatorname{Bernoulli}(p)`$. I ran three versions with roughly the
+$`y \sim \mathrm{Bernoulli}(p)`$. I ran three versions with roughly the
 same number of points but different clustering:
 
 | Design | Clusters × points | Spread $`\sigma`$ | Think of it as |
