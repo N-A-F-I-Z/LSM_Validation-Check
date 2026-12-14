@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lsm-validation-cht"
+version = "0.1.0"
+description = "How far can validation scores of landslide susceptibility maps be trusted? Simulation + Chittagong Hill Tracts case study"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pandas", "scikit-learn", "matplotlib"]
+
+[project.optional-dependencies]
+geo = ["geopandas", "rasterio", "shapely", "pyproj", "requests", "openpyxl"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

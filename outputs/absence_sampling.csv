@@ -1,0 +1,31 @@
+absences,cv,seed,auc
+random,random 5-fold,0,0.9432377916845448
+random,10 km blocks,0,0.9273887032999741
+random,random 5-fold,1,0.9443961692286551
+random,10 km blocks,1,0.9220052810681139
+random,random 5-fold,2,0.9440680285510925
+random,10 km blocks,2,0.9252420115320831
+random,random 5-fold,3,0.9420844335469056
+random,10 km blocks,3,0.9285201807461201
+random,random 5-fold,4,0.943773577208779
+random,10 km blocks,4,0.9189026764423659
+buffered,random 5-fold,0,0.9422671064975414
+buffered,10 km blocks,0,0.9267668986725435
+buffered,random 5-fold,1,0.9430587617814332
+buffered,10 km blocks,1,0.9238270740720719
+buffered,random 5-fold,2,0.9435232074301361
+buffered,10 km blocks,2,0.923698304897717
+buffered,random 5-fold,3,0.9400533360642923
+buffered,10 km blocks,3,0.9154224703929202
+buffered,random 5-fold,4,0.9412696290348622
+buffered,10 km blocks,4,0.9178370625642007
+slope_matched,random 5-fold,0,0.938518531724873
+slope_matched,10 km blocks,0,0.9105313924194143
+slope_matched,random 5-fold,1,0.9382337019177138
+slope_matched,10 km blocks,1,0.911472655254576
+slope_matched,random 5-fold,2,0.9408952189674704
+slope_matched,10 km blocks,2,0.9181210858936589
+slope_matched,random 5-fold,3,0.9423839651362723
+slope_matched,10 km blocks,3,0.9073024731820374
+slope_matched,random 5-fold,4,0.9416013285780481
+slope_matched,10 km blocks,4,0.9217179789103463

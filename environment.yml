@@ -1,0 +1,17 @@
+name: lsm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - geopandas>=1.0
+  - rasterio
+  - shapely
+  - pyproj
+  - requests
+  - openpyxl
+  - pip

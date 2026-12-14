@@ -1,0 +1,8 @@
+data/raw/dem/
+data/raw/osm/
+data/raw/boundaries/
+data/processed/features.tif
+data/processed/domain.gpkg
+__pycache__/
+*.egg-info/
+*.part
